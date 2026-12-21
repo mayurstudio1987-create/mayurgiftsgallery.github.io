@@ -33,27 +33,27 @@ footer{background:var(--plum);color:white;padding:40px 6%;display:flex;justify-c
 <div class="cartpanel" id="cartpanel"><div class="carthead"><h3>🛒 आपका कार्ट</h3><button class="close" onclick="toggleCart()">✕</button></div><div id="cartitems"></div><p><strong>Total: ₹<span id="total">0</span></strong></p><input id="customername" placeholder="आपका नाम"><input id="customerphone" placeholder="मोबाइल नंबर"><textarea id="customeraddress" placeholder="डिलीवरी का पता" rows="2"></textarea><button class="btn" style="width:100%" onclick="checkout()">WhatsApp पर ऑर्डर भेजें</button><p class="notice">ऑर्डर कन्फर्म करने और डिलीवरी चार्ज की जानकारी के लिए WhatsApp पर संपर्क करें।</p></div>
 <script>
 const WHATSAPP_NUMBER="917709379595";
-const defaultProducts=[
-{name:"Classic Photo Frame Glass 12×18",price:990,emoji:"🖼️",desc:"प्रीमियम फोटो फ्रेम"},
-{name:"Personalized Photo Mug",price:249,emoji:"☕",desc:"फोटो वाला मग"},
+const defaultProducts=[const defaultProducts=[
+{name:"Classic Photo Frame Glass 12x18",price:990,emoji:"🖼️",image:"Watch Photo Frem.jpeg",desc:"प्रीमियम फोटो फ्रेम"},
+{name:"Personalized Photo Mug",price:249,emoji:"☕",image:"Mug.jpg",desc:"फोटो वाला मग"},
 {name:"Wedding Photo Album",price:4000,emoji:"📔",desc:"शादी की यादों के लिए"},
-{name:"Canvas Wall Print",price:1999,emoji:"🎨",desc:"स्टाइलिश वॉल डेकोर"},
+{name:"Canvas Wall Print",price:1999,emoji:"🖼️",desc:"स्टाइलिश वॉल डेकोर"},
 {name:"LED Photo Frame 8x12",price:1200,emoji:"💡",desc:"लाइट के साथ फोटो फ्रेम"},
-{name:"Photo Cushion",price:449,emoji:"🛋️",desc:"पर्सनलाइज्ड कुशन"},
-{name:"Photo Keychain",price:149,emoji:"🔑",desc:"फोटो और नाम वाला कीचेन"},
+{name:"Photo Cushion",price:449,emoji:"🛋️",image:"Cushion.jpeg",desc:"पर्सनलाइज्ड कुशन"},
+{name:"Photo Keychain",price:149,emoji:"🔑",image:"Keychain.JPG",desc:"फोटो और नाम वाला कीचेन"},
 {name:"Birthday Gift Combo",price:450,emoji:"🎁",desc:"जन्मदिन के लिए खास"},
 {name:"Photo Clock",price:599,emoji:"🕒",desc:"फोटो वाली घड़ी"},
-{name:"Magic Mug",price:399,emoji:"☕",desc:"जादुई फोटो मग"},
+{name:"Magic Mug",price:399,emoji:"☕",image:"Magic Mug.jpg",desc:"जादुई फोटो मग"},
 {name:"Couple Photo Frame 8x12",price:450,emoji:"❤️",desc:"कपल फोटो फ्रेम"},
 {name:"Collage Frame Laminate 12x18",price:1150,emoji:"🖼️",desc:"एक फ्रेम में कई फोटो"},
 {name:"Baby Photo Frame",price:499,emoji:"👶",desc:"बेबी की प्यारी फोटो"},
-{name:"Photo T-Shirt Primium",price:350,emoji:"👕",desc:"फोटो प्रिंट टीशर्ट"},
-{name:"Photo Rock",price:850,emoji:"🪨",desc:"फोटो स्टोन प्रिंट"},
-{name:"Acrylic Photo Frame 12x18",price:1650,emoji:"✨",desc:"प्रीमियम एक्रेलिक फ्रेम"},
+{name:"Photo T-Shirt Premium",price:350,emoji:"👕",image:"T shirt.jpg",desc:"फोटो प्रिंट टीशर्ट"},
+{name:"Photo Rock",price:850,emoji:"🖼️",desc:"फोटो रॉक गिफ्ट"},
+{name:"Acrylic Photo Frame 12x18",price:1650,emoji:"✨",desc:"प्रीमियम एक्रिलिक फ्रेम"},
 {name:"Mini Photo Album Mo. Photo",price:2900,emoji:"📔",desc:"छोटा फोटो एल्बम"},
 {name:"Personalized Diary",price:349,emoji:"📓",desc:"फोटो और नाम वाली डायरी"},
 {name:"Photo Mouse Pad",price:249,emoji:"🖱️",desc:"कस्टम फोटो माउस पैड"},
-{name:"Wooden Photo Frame",price:525,emoji:"🪵",desc:"क्लासिक वुडन फ्रेम"}];
+{name:"Wooden Photo Frame",price:525,emoji:"🖼️",desc:"क्लासिक वुडन फ्रेम"}];
 let products=defaultProducts,cart=[];
 try{const saved=localStorage.getItem("mayurGalleryProducts");if(saved)products=JSON.parse(saved)}catch(e){}
 function drawProducts(){let q=(document.getElementById("search")?.value||"").toLowerCase();let list=products.filter(p=>(p.name+" "+p.desc).toLowerCase().includes(q));document.getElementById("productgrid").innerHTML=list.length?list.map(p=>{let i=products.indexOf(p);return `<article class="product"><div class="productimg">${<img src="${p.image||''}" alt="${p.name}" style="width:100%;height:180px;object-fit:contain;">}</div><div class="productinfo"><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.desc||"आपके लिए खास गिफ्ट")}</p><div class="price">₹${Number(p.price).toLocaleString("en-IN")}</div><button class="btn" onclick="addToCart(${i})">कार्ट में जोड़ें</button></div></article>`}).join(""):'<div class="empty">कोई प्रोडक्ट नहीं मिला।</div>'}
