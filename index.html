@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -13,6 +12,7 @@ header{background:#fff;padding:16px 5%;display:flex;justify-content:space-betwee
 .logo{font-size:25px;font-weight:bold;color:#43135c}
 nav a{margin:8px;color:#43135c;text-decoration:none;font-weight:bold}
 button{background:#43135c;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+button:hover{background:#6b258c}
 .hero{padding:55px 5%;background:linear-gradient(120deg,#f7eaff,#fff0d2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
 .hero h1{font-size:38px;margin:0 0 15px}
 .hero p{font-size:18px;line-height:1.7}
@@ -21,8 +21,9 @@ button{background:#43135c;color:white;border:0;padding:12px 18px;border-radius:8
 .search{display:block;margin:20px auto;padding:14px;width:100%;max-width:500px;border:1px solid #ddd;border-radius:10px;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .card{background:white;border:1px solid #eee;border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #eee}
-.photo{height:190px;background:#f7edff;display:flex;align-items:center;justify-content:center;font-size:65px}
+.photo{height:190px;background:#f7edff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:contain}
+.no-photo{color:#777;font-size:16px;text-align:center;padding:20px}
 .info{padding:15px}
 .info h3{font-size:17px;margin:5px 0}
 .info p{color:#777;font-size:13px}
@@ -112,20 +113,20 @@ const WHATSAPP="917709379595";
 
 const products=[
 {name:"Personalized Photo Mug",price:249,emoji:"☕",image:"Mug.jpg"},
-{name:"Wedding Photo Album",price:4000,emoji:"📔"},
-{name:"Canvas Wall Print",price:1999,emoji:"🎨"},
+{name:"Wedding Photo Album",price:4000,emoji:"📔",image:""},
+{name:"Canvas Wall Print",price:1999,emoji:"🎨",image:""},
 {name:"LED Photo Frame 8x12",price:1200,emoji:"💡",image:"Watch Photo Frem.jpeg"},
 {name:"Photo Cushion",price:449,emoji:"🛋️",image:"Cushion.jpeg"},
 {name:"Photo Keychain",price:149,emoji:"🔑",image:"Keychain.JPG"},
-{name:"Photo Clock",price:599,emoji:"🕒"},
+{name:"Photo Clock",price:599,emoji:"🕒",image:""},
 {name:"Magic Mug",price:399,emoji:"☕",image:"Magic Mug.jpg"},
 {name:"Couple Photo Frame 8x12",price:450,emoji:"❤️",image:"Watch Photo Frem.jpeg"},
-{name:"Collage Frame 12x18",price:1150,emoji:"🖼️"},
+{name:"Collage Frame 12x18",price:1150,emoji:"🖼️",image:""},
 {name:"Photo T-Shirt Premium",price:350,emoji:"👕",image:"T shirt.jpg"},
-{name:"Acrylic Photo Frame 12x18",price:1650,emoji:"✨"},
-{name:"Mini Photo Album",price:2900,emoji:"📔"},
-{name:"Photo Mouse Pad",price:249,emoji:"🖱️"},
-{name:"Wooden Photo Frame",price:525,emoji:"🖼️"},
+{name:"Acrylic Photo Frame 12x18",price:1650,emoji:"✨",image:""},
+{name:"Mini Photo Album",price:2900,emoji:"📔",image:""},
+{name:"Photo Mouse Pad",price:249,emoji:"🖱️",image:""},
+{name:"Wooden Photo Frame",price:525,emoji:"🖼️",image:""},
 {name:"12x18 Collage Frame",price:1250,emoji:"🖼️",image:"12x18 Collage.jpeg"},
 {name:"8x12 Friends Photo Frame",price:600,emoji:"🖼️",image:"8x12 Friends Photo.jpeg"},
 {name:"Baby 12 Month Collage 20x24",price:2400,emoji:"👶",image:"Baby 12 Month Collage.jpeg"},
@@ -139,7 +140,7 @@ const products=[
 {name:"Couple Photo Frame 12x18",price:1150,emoji:"❤️",image:"Couple Photo Frem 12x18.jpeg"},
 {name:"Couple Wedding Photo 24x36",price:3900,emoji:"💑",image:"Couple Wedding Photo.jpeg"},
 {name:"Family Photo Frame 12x18",price:1050,emoji:"👨‍👩‍👧",image:"Family Photo.jpeg"},
-{name:"Friends Couple Photo Frame",price:550,emoji:"❤️",image:"Friends Couple Photo.jpeg"},
+{name:"Friends Couple Photo Frame",price:550,emoji:"❤️",image:"Friends Couple Photo.jpeg"}
 ];
 
 let cart=[];
@@ -147,10 +148,15 @@ let cart=[];
 function drawProducts(){
 let q=document.getElementById("search").value.toLowerCase();
 let list=products.filter(p=>p.name.toLowerCase().includes(q));
+
 document.getElementById("productgrid").innerHTML=list.map(p=>{
 let i=products.indexOf(p);
+let photo=p.image
+? `<img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=no-photo>फोटो उपलब्ध नहीं</div>'">`
+: `<div class="no-photo">फोटो उपलब्ध नहीं</div>`;
+
 return `<div class="card">
-<div class="photo">${p.image?`<img src="${p.image}" onerror="this.style.display='none';this.parentNode.innerHTML='${p.emoji}'">`:p.emoji}</div>
+<div class="photo">${photo}</div>
 <div class="info">
 <h3>${p.name}</h3>
 <p>आपकी फोटो से खास गिफ्ट</p>
